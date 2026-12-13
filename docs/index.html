@@ -10,6 +10,9 @@
 <meta property="og:url" content="https://alirezanejad-mech.github.io/alirezanejad-mech/">
 <meta property="og:title" content="Ali Rezanejad — Mechanical Engineering, Nonlinear FEA &amp; Scientific ML">
 <meta property="og:description" content="Nonlinear Abaqus FEA, experimental crashworthiness of 3D-printed composite &amp; architected pins, and surrogate-assisted multi-objective optimization.">
+<meta property="og:image" content="https://alirezanejad-mech.github.io/alirezanejad-mech/ali-rezanejad.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="ali-rezanejad.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -46,7 +49,9 @@ p{margin:0 0 14px}
 /* ---------- hero ---------- */
 .hero{background:var(--field);color:var(--on-field);padding:42px 0 56px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,0.95fr);gap:48px;align-items:start}
-.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#BFE3DA;margin-bottom:10px;font-weight:600}
+.who{display:flex;gap:18px;align-items:center;margin-bottom:18px}
+.who img{width:92px;height:92px;border-radius:50%;object-fit:cover;object-position:center top;border:2px solid rgba(230,238,240,.35);flex:none}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#BFE3DA;margin-bottom:6px;font-weight:600}
 .hero h1{font-size:clamp(40px,5.6vw,64px);color:#fff}
 .position{font-family:var(--cond);font-size:clamp(20px,2.3vw,25px);font-weight:500;color:#BFE3DA;margin:10px 0 18px}
 .hero p{max-width:38em;font-size:16.5px;color:var(--on-field)}
@@ -142,8 +147,13 @@ footer a{color:#BFE3DA}
 <section class="hero">
   <div class="wrap">
     <div>
-      <div class="eyebrow">Mechanical Engineering · Tehran &amp; Khorramabad, Iran</div>
-      <h1>Ali Rezanejad</h1>
+      <div class="who">
+        <img src="ali-rezanejad.jpg" alt="Ali Rezanejad">
+        <div>
+          <div class="eyebrow">Mechanical Engineering · Tehran &amp; Khorramabad, Iran</div>
+          <h1>Ali Rezanejad</h1>
+        </div>
+      </div>
       <div class="position">Nonlinear FEA · Architected &amp; Composite Structures · Surrogate Optimization</div>
       <p>
         Post-Graduate Research Assistant investigating nonlinear mechanics, buckling stability, and crashworthiness
