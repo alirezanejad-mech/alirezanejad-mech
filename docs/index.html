@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ali Rezanejad — Mechanical Engineering, Nonlinear FEA &amp; Scientific ML</title>
+<meta name="description" content="Ali Rezanejad — Mechanical Engineering researcher specializing in nonlinear Abaqus FEA, composite sandwich structures, FFF/FDM 3D printing, and Kriging/NSGA-II optimization.">
+<link rel="canonical" href="https://alirezanejad-mech.github.io/alirezanejad-mech/">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://alirezanejad-mech.github.io/alirezanejad-mech/">
+<meta property="og:title" content="Ali Rezanejad — Mechanical Engineering, Nonlinear FEA &amp; Scientific ML">
+<meta property="og:description" content="Nonlinear Abaqus FEA, experimental crashworthiness of 3D-printed composite &amp; architected pins, and surrogate-assisted multi-objective optimization.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#15222E; --muted:#56656F; --paper:#F2F4F1; --surface:#FFFFFF; --line:#D4DBD7;
+  --field:#0E2433; --field-2:#163447; --on-field:#E6EEF0; --on-field-muted:#A3B6BF;
+  --teal:#0B6B63; --green:#2F8A5F; --amber:#B9801A; --teal-bg:#E1F1EE; --amber-bg:#FBF1DE;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --cond:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 26px}
+h1,h2{font-family:var(--cond);font-weight:600;letter-spacing:-.01em;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:8px}
+h3{font-size:19px;line-height:1.3;margin:0 0 8px;font-weight:600}
+p{margin:0 0 14px}
+.muted{color:var(--muted)}
+[hidden]{display:none!important}
+
+/* ---------- top bar ---------- */
+.top{background:var(--field);color:var(--on-field);border-bottom:1px solid rgba(230,238,240,.1)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:16px;padding-bottom:16px;flex-wrap:wrap}
+.top strong{font-family:var(--cond);font-size:19px;font-weight:600;letter-spacing:.02em}
+.top nav{display:flex;flex-wrap:wrap;gap:18px}
+.top nav a{color:var(--on-field);text-decoration:none;font-size:14.5px}
+.top nav a:hover{text-decoration:underline;color:#BFE3DA}
+
+/* ---------- hero ---------- */
+.hero{background:var(--field);color:var(--on-field);padding:42px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,0.95fr);gap:48px;align-items:start}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#BFE3DA;margin-bottom:10px;font-weight:600}
+.hero h1{font-size:clamp(40px,5.6vw,64px);color:#fff}
+.position{font-family:var(--cond);font-size:clamp(20px,2.3vw,25px);font-weight:500;color:#BFE3DA;margin:10px 0 18px}
+.hero p{max-width:38em;font-size:16.5px;color:var(--on-field)}
+.hero .domains{font-size:14.5px;color:var(--on-field-muted);margin-top:-4px}
+.hero a{color:#BFE3DA}
+.links{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:22px}
+.btn{display:inline-block;font:600 14.5px/1 var(--sans);padding:11px 17px;border-radius:6px;border:1px solid transparent;cursor:pointer;text-decoration:none}
+.hero .btn-light{background:#E6EEF0;color:var(--field)}
+.hero .btn-light:hover{background:#fff}
+.hero .btn-ghost{border-color:rgba(230,238,240,.35);color:#E6EEF0}
+.hero .btn-ghost:hover{background:rgba(230,238,240,.08)}
+
+/* ---------- research snapshot board ---------- */
+.board{background:var(--surface);color:var(--ink);border-radius:10px;padding:22px 22px 18px;box-shadow:0 18px 40px -18px rgba(0,0,0,.55)}
+.board-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
+.board-head strong{font-family:var(--cond);font-size:18px;letter-spacing:.02em;text-transform:uppercase}
+.board-head span{font-size:13px;color:var(--muted)}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.metric{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:#FAFBFA}
+.metric .val{font-family:var(--cond);font-size:28px;font-weight:600;color:var(--field);line-height:1.1}
+.metric .lbl{font-size:13px;color:var(--muted);margin-top:3px}
+.board-foot{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+/* ---------- sections ---------- */
+section{padding:52px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:none}
+.sec-sub{color:var(--muted);max-width:48em;margin-bottom:26px}
+
+/* ---------- filters & cards ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filter-btn{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:500 13.5px/1 var(--sans);cursor:pointer}
+.filter-btn:hover{border-color:var(--teal);color:var(--teal)}
+.filter-btn.active{background:var(--field);color:#fff;border-color:var(--field)}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .15s}
+.card:hover{border-color:#9FB3AE}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tag{font-size:12px;font-weight:600;padding:3px 9px;border-radius:4px;background:var(--teal-bg);color:var(--teal)}
+.tag.amber{background:var(--amber-bg);color:#8A5C0C}
+.card ul{margin:8px 0 14px;padding-left:18px;font-size:14.5px;color:var(--muted)}
+.card li{margin-bottom:4px}
+.card-foot{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;gap:10px;flex-wrap:wrap}
+
+/* ---------- publications ---------- */
+.pub-list{display:grid;gap:14px}
+.pub{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:8px;padding:18px 20px}
+.pub.inpress{border-left-color:var(--amber)}
+.pub-meta{font-size:13px;font-weight:600;color:var(--teal);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.pub.inpress .pub-meta{color:#8A5C0C}
+.pub-title{font-weight:600;font-size:16.5px;margin-bottom:4px;color:var(--ink)}
+.pub-authors{font-size:14.5px;color:var(--muted);margin-bottom:8px}
+
+/* ---------- timeline & skills ---------- */
+.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin-bottom:14px}
+.item-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.item-head strong{font-size:16.5px}
+.item-head span{font-size:13px;color:var(--muted);font-weight:500}
+.item-org{font-size:14.5px;color:var(--teal);font-weight:500;margin:2px 0 8px}
+.item ul{margin:0;padding-left:18px;font-size:14.5px;color:var(--muted)}
+.item li{margin-bottom:4px}
+
+.stack-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.stack-box{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.stack-box h3{font-size:16px;margin-bottom:6px;color:var(--field)}
+.stack-box p{margin:0;font-size:14.5px;color:var(--muted)}
+
+footer{background:var(--field);color:var(--on-field);padding:34px 0;font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+footer a{color:#BFE3DA}
+
+@media (max-width:860px){
+  .hero .wrap,.grid,.two-col,.stack-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <strong>Ali Rezanejad</strong>
+    <nav aria-label="Primary">
+      <a href="#projects">Projects</a>
+      <a href="#publications">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Mechanical Engineering · Tehran &amp; Khorramabad, Iran</div>
+      <h1>Ali Rezanejad</h1>
+      <div class="position">Nonlinear FEA · Architected &amp; Composite Structures · Surrogate Optimization</div>
+      <p>
+        Post-Graduate Research Assistant investigating nonlinear mechanics, buckling stability, and crashworthiness
+        of 3D-printed polymer pins and fiber-reinforced composite sandwich cores, combining experimental UTM/impact
+        testing with reproducible Python–Abaqus–Kriging workflows.
+      </p>
+      <p class="domains">
+        Focus: Abaqus/Standard &amp; Explicit · Continuum Softening · Gaussian Process Regression · Sobol / SHAP · Constrained NSGA-II
+      </p>
+      <div class="links">
+        <a class="btn btn-light" href="https://github.com/alirezanejad-mech" target="_blank" rel="noopener">GitHub Profile</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/ali-rezanejad-565b72240" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="mailto:alirezanejad1234567@gmail.com">alirezanejad1234567@gmail.com</a>
+      </div>
+    </div>
+
+    <aside class="board" aria-label="Research Snapshot">
+      <div class="board-head">
+        <strong>Research Snapshot</strong>
+        <span>2023 – 2026</span>
+      </div>
+      <div class="metrics">
+        <div class="metric">
+          <div class="val">2 Published + 1 In Press</div>
+          <div class="lbl">Q1 Elsevier journal papers (Engineering Structures, IJIE)</div>
+        </div>
+        <div class="metric">
+          <div class="val">287 FEA Runs</div>
+          <div class="lbl">Headless Abaqus 2024 matrix (97.2% converged)</div>
+        </div>
+        <div class="metric">
+          <div class="val">14+ Topologies</div>
+          <div class="lbl">FFF/FDM pinned lattice &amp; foam-filled composite cores</div>
+        </div>
+        <div class="metric">
+          <div class="val">19.5 / 20 Thesis</div>
+          <div class="lbl">B.Sc. Mechanical Eng. (TOEFL iBT 100/120 CEFR C1)</div>
+        </div>
+      </div>
+      <div class="board-foot">
+        <span>Open-source pipelines for reproducible FEA &amp; ML</span>
+        <a href="#publications">View DOIs →</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Selected Projects</h2>
+    <p class="sec-sub">
+      Reproducible simulation frameworks, experimental characterization programs, and surrogate-optimization pipelines.
+    </p>
+
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="ml">ML &amp; Optimization</button>
+      <button class="filter-btn" data-filter="fea">Nonlinear FEA</button>
+      <button class="filter-btn" data-filter="exp">Experimental Mechanics</button>
+    </div>
+
+    <div class="grid">
+      <article class="card" data-cats="ml fea">
+        <div>
+          <div class="tag-row">
+            <span class="tag">Python · Abaqus 2024</span>
+            <span class="tag">Kriging · NSGA-II</span>
+          </div>
+          <h3>PIN-ML-Surrogate: Softening Mechanics &amp; Surrogate Optimization</h3>
+          <p class="muted">
+            Dissects when hollow tapering raises equal-mass specific energy absorption (SEA) in compact 3D-printed
+            polymer pins and optimizes designs under true stroke-peak force and stability constraints.
+          </p>
+          <ul>
+            <li>Pure-Python structured hexahedral (<code>C3D8</code>) and 2D self-contact (<code>CAX4</code>) mesher across 287 runs.</li>
+            <li>Direct Matérn-5/2 GPR + Sobol/KernelSHAP + <code>P<sub>peak</sub></code>-constrained equal-mass NSGA-II.</li>
+            <li>Print-ready watertight STL validation pack and uncertainty budget (<code>ALLAE</code>, <code>ALLSD</code>, mesh/Explicit checks).</li>
+          </ul>
+        </div>
+        <div class="card-foot">
+          <span class="muted">Target: <em>Structures</em> (Elsevier)</span>
+          <a href="https://github.com/alirezanejad-mech/PIN-ML-Surrogate" target="_blank" rel="noopener">Repository →</a>
+        </div>
+      </article>
+
+      <article class="card" data-cats="fea exp">
+        <div>
+          <div class="tag-row">
+            <span class="tag">Abaqus/Explicit &amp; Standard</span>
+            <span class="tag amber">FFF/FDM + UTM</span>
+          </div>
+          <h3>3D-Printed Architected Pins FEA &amp; Sandwich Validation</h3>
+          <p class="muted">
+            Experimental compression testing and high-fidelity finite-element modeling across 14+ parametric pinned
+            lattice-core and foam-filled composite sandwich configurations.
+          </p>
+          <ul>
+            <li>Nonlinear progressive composite damage, core crushing, and platen/facesheet contact modeling.</li>
+            <li>Grid Convergence Index (GCI) studies and quasi-static kinetic energy balance (<code>ALLKE/ALLIE</code>).</li>
+            <li>Automated Python/MATLAB/Origin correlation of simulated force–displacement curves and SEA with lab data.</li>
+          </ul>
+        </div>
+        <div class="card-foot">
+          <span class="muted">Accepted / In Press + Manuscript Prep</span>
+          <a href="https://github.com/alirezanejad-mech/3d-printed-architected-pins-fea" target="_blank" rel="noopener">Repository →</a>
+        </div>
+      </article>
+
+      <article class="card" data-cats="exp fea">
+        <div>
+          <div class="tag-row">
+            <span class="tag amber">B.Sc. Thesis (19.5/20)</span>
+            <span class="tag">Impact &amp; CAI</span>
+          </div>
+          <h3>Hierarchical AAC-Core &amp; Nano-STF Composite Sandwich Panels</h3>
+          <p class="muted">
+            Experimental and numerical investigation of quasi-static/dynamic perforation, indentation, and edgewise
+            compression-after-indentation (CAI) residual strength in GFRP and honeycomb sandwich panels.
+          </p>
+          <ul>
+            <li>Quantified damage localization, residual compressive capacity, and ballistic energy dissipation.</li>
+            <li>Evaluated shear thickening fluid (nano-STF) infusion in honeycomb sandwich cores under impact.</li>
+          </ul>
+        </div>
+        <div class="card-foot">
+          <span class="muted">2 Q1 Elsevier Papers Published</span>
+          <a href="#publications">DOIs below →</a>
+        </div>
+      </article>
+
+      <article class="card" data-cats="fea">
+        <div>
+          <div class="tag-row">
+            <span class="tag">SolidWorks · Abaqus/Explicit</span>
+          </div>
+          <h3>Tubular Multi-Cell Composite Crash Absorbers</h3>
+          <p class="muted">
+            Undergraduate structural mechanics project designing multi-cell composite tubes under axial crushing to
+            increase SEA while moderating initial peak crushing force.
+          </p>
+          <ul>
+            <li>Parametric CAD modeling in SolidWorks paired with explicit large-deformation crushing analysis.</li>
+            <li>Trade-off evaluation between progressive folding stability and peak transmitted load.</li>
+          </ul>
+        </div>
+        <div class="card-foot">
+          <span class="muted">Lorestan University (2024)</span>
+          <span class="muted">Structural Mechanics Project</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="publications">
+  <div class="wrap">
+    <h2>Selected Publications</h2>
+    <p class="sec-sub">Peer-reviewed Q1 journal articles and active manuscripts in composite impact and architected energy absorbers.</p>
+    <div class="pub-list">
+      <div class="pub">
+        <div class="pub-meta">Published · Engineering Structures (Q1, Elsevier) · 2025</div>
+        <div class="pub-title">Experimental and numerical analysis of quasi-static and dynamic perforation of hierarchical AAC core composite sandwich panels</div>
+        <div class="pub-authors">A. Yari, H. Ahmadi, E. Pedram, G. Liaghat, <strong>A. Rezanejad</strong>, and N. Fellows</div>
+        <a href="https://doi.org/10.1016/j.engstruct.2025.120121" target="_blank" rel="noopener">DOI: 10.1016/j.engstruct.2025.120121 →</a>
+      </div>
+
+      <div class="pub">
+        <div class="pub-meta">Published · International Journal of Impact Engineering (Q1, Elsevier) · 2026</div>
+        <div class="pub-title">Theoretical and experimental study of the impact behavior of honeycomb core sandwich panels infused with nano shear thickening fluid</div>
+        <div class="pub-authors">E. Pedram, G. Liaghat, H. Ahmadi, S. M. Foroughi, and <strong>A. Rezanejad</strong></div>
+        <a href="https://doi.org/10.1016/j.ijimpeng.2026.105834" target="_blank" rel="noopener">DOI: 10.1016/j.ijimpeng.2026.105834 →</a>
+      </div>
+
+      <div class="pub inpress">
+        <div class="pub-meta">Accepted / In Press + Active Manuscripts · 2026–2027</div>
+        <div class="pub-title">Compressive response and energy absorption of 3D-printed pinned lattice-core composite sandwich panels</div>
+        <div class="pub-authors"><strong>A. Rezanejad</strong> et al. · Two companion manuscripts on hollow-taper pin softening mechanics &amp; Kriging optimization (<em>Structures</em>) and foam-filled cores in preparation.</div>
+        <a href="https://github.com/alirezanejad-mech/PIN-ML-Surrogate" target="_blank" rel="noopener">Companion code &amp; dataset →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Research, Education &amp; Engineering Experience</h2>
+    <p class="sec-sub">Academic research, industrial engineering internships, and core mechanical engineering formation.</p>
+
+    <div class="two-col">
+      <div>
+        <div class="item">
+          <div class="item-head"><strong>Post-Graduate Research Assistant</strong><span>Oct 2025 – Present</span></div>
+          <div class="item-org">Collaborative Composite &amp; Architected Structures Research Group · Tehran &amp; Khorramabad</div>
+          <ul>
+            <li>Lead FFF/FDM fabrication and UTM testing of 14+ pinned lattice-core and foam-filled composite sandwich topologies.</li>
+            <li>Develop nonlinear Abaqus/Explicit &amp; Standard models with HyperMesh meshing, GCI checks, and Python/Kriging optimization.</li>
+          </ul>
+        </div>
+
+        <div class="item">
+          <div class="item-head"><strong>Undergraduate Research Assistant</strong><span>Sep 2023 – Sep 2025</span></div>
+          <div class="item-org">Lorestan University · Department of Mechanical Engineering</div>
+          <ul>
+            <li>Executed perforation, indentation, edgewise CAI, and ballistic impact experiments on AAC-core GFRP and nano-STF honeycomb panels.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <div class="item">
+          <div class="item-head"><strong>B.Sc. in Mechanical Engineering</strong><span>Sep 2020 – Sep 2025</span></div>
+          <div class="item-org">Lorestan University · Thesis: 19.5 / 20 · GPA: 14.04 / 20</div>
+          <ul>
+            <li>Thesis on edgewise compression and post-penetration residual strength in hierarchical AAC-core GFRP sandwich panels.</li>
+          </ul>
+        </div>
+
+        <div class="item">
+          <div class="item-head"><strong>Engineering &amp; Technical Internships</strong><span>2024 – 2025</span></div>
+          <div class="item-org">Niroo Battery Manufacturing Co. (QC) · Planning &amp; Budget Organization (Facilities)</div>
+          <ul>
+            <li>Inspected industrial battery production tolerances/QC compliance and supported mechanical infrastructure specification &amp; maintenance.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Technical Stack &amp; Credentials</h2>
+    <div class="stack-grid">
+      <div class="stack-box">
+        <h3>CAE &amp; Finite-Element Simulation</h3>
+        <p>Abaqus/Standard &amp; Abaqus/Explicit (nonlinear static/dynamic, contact, progressive composite damage, GCI, user subroutine fundamentals), Altair HyperMesh (shell/solid hex meshing).</p>
+      </div>
+      <div class="stack-box">
+        <h3>Scientific ML &amp; Optimization</h3>
+        <p>Python (Abaqus scripting, scikit-learn, XGBoost, SALib Sobol, KernelSHAP, pymoo NSGA-II, NumPy, SciPy), MATLAB, Origin, reproducible automated ODB extraction.</p>
+      </div>
+      <div class="stack-box">
+        <h3>CAD, Manufacturing &amp; Testing</h3>
+        <p>SolidWorks, CATIA, FFF/FDM 3D printing, composite fabrication, CNC milling training (ParsPajouhaan), quasi-static UTM compression, indentation, and CAI testing.</p>
+      </div>
+      <div class="stack-box">
+        <h3>Certifications &amp; Languages</h3>
+        <p>ParsPajouhaan certifications (Advanced Abaqus FEA, User Subroutines, Advanced SolidWorks) · English: TOEFL iBT 100/120 (CEFR C1) · German: A2/B1 · Persian: Native.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div>
+      <strong>Ali Rezanejad</strong> · Mechanical Engineering Researcher
+    </div>
+    <div>
+      <a href="mailto:alirezanejad1234567@gmail.com">alirezanejad1234567@gmail.com</a> ·
+      <a href="https://www.linkedin.com/in/ali-rezanejad-565b72240" target="_blank" rel="noopener">LinkedIn</a> ·
+      <a href="https://github.com/alirezanejad-mech" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const buttons = document.querySelectorAll('.filter-btn');
+const cards = document.querySelectorAll('.card');
+buttons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    buttons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    cards.forEach(c => {
+      const cats = (c.dataset.cats || '').split(' ');
+      c.hidden = f !== 'all' && !cats.includes(f);
+    });
+  });
+});
+</script>
+</body>
+</html>
